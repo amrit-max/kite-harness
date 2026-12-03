@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install and use Kite, your terminal AI assistant.">
+  <title>Kite · Your terminal AI assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/landing.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-current="page"><span class="mark" aria-hidden="true">◆</span> Kite</a>
+      <nav aria-label="Main navigation">
+        <a href="#guide">Guide</a>
+        <a href="/results">Results</a>
+      </nav>
+      <button class="theme" type="button" data-theme-toggle>Light mode</button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Kite<span aria-hidden="true">.</span></h1>
+        <p>Your AI assistant, right in the terminal.</p>
+        <div class="install-command">
+          <code id="install-command">python -m pip install -e .</code>
+          <button type="button" id="copy-command" aria-label="Copy install command">Copy</button>
+        </div>
+        <p class="visually-hidden" id="copy-status" role="status"></p>
+      </div>
+      <svg class="kite-art" viewBox="0 0 360 315" role="img" aria-labelledby="kite-title">
+        <title id="kite-title">A smiling yellow kite with a ribbon tail</title>
+        <path class="wind" d="M18 110h75m-65 27h40M253 60h76m-54 23h42M225 244h93m-61 25h73"/>
+        <path class="spark" d="M64 53v28M50 67h28M307 141v30m-15-15h30M82 206v18m-9-9h18"/>
+        <path class="kite-tail" d="M162 187c-2 33 54 27 56 57 2 20-27 29-18 50"/>
+        <path class="kite-shadow" d="m207 28 90 102-135 65-63-90z"/>
+        <path class="kite-body" d="m196 17 90 102-135 65-63-90z"/>
+        <path class="kite-frame" d="m196 17-45 167m-63-90 198 25"/>
+        <path class="kite-bow" d="m189 224-19-14-5 22 24-8 24 13 2-22z"/>
+        <path class="kite-bow" d="m214 260-13-15-10 18 23-3 18 13 7-20z"/>
+        <g class="kite-face" transform="rotate(8 188 107)">
+          <ellipse cx="166" cy="100" rx="5" ry="8"/>
+          <ellipse cx="211" cy="100" rx="5" ry="8"/>
+          <path d="M180 111q8 15 17 0" fill="none" stroke-linecap="round" stroke-width="4"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">How to use</h2>
+      <ol class="steps">
+        <li><span class="step-number" aria-hidden="true">01</span><h3>Install</h3>
+          <p>Run the install command above from the Kite project folder.</p></li>
+        <li><span class="step-number" aria-hidden="true">02</span><h3>Set an API key</h3>
+          <p>Set <code>GROQ_API_KEY</code> or <code>ANTHROPIC_API_KEY</code> in your terminal environment.</p></li>
+        <li><span class="step-number" aria-hidden="true">03</span><h3>Start a chat</h3>
+          <p>Open the folder you want to work in, run <kbd>kite</kbd>, and enter a prompt.</p></li>
+        <li><span class="step-number" aria-hidden="true">04</span><h3>Ask once</h3>
+          <p>Run a prompt and exit with <code>kite -p "your question"</code>.</p></li>
+        <li><span class="step-number" aria-hidden="true">05</span><h3>Choose a model</h3>
+          <p>Use <code>--provider groq</code> or <code>--provider anthropic</code>. Add <code>--model</code> and a model ID to override the default.</p></li>
+        <li><span class="step-number" aria-hidden="true">06</span><h3>Wrap up</h3>
+          <p>Type <kbd>/exit</kbd> to leave or press <kbd>Ctrl</kbd> + <kbd>C</kbd> to interrupt a run.</p></li>
+      </ol>
+    </section>
+
+    <section class="preview" aria-labelledby="preview-title">
+      <h2 id="preview-title">In the terminal</h2>
+      <div class="terminal-preview">
+        <p class="terminal-label">Scripted preview</p>
+        <pre><code><span class="prompt">$</span> kite --provider fake
+<span class="prompt">o_o  kite &gt;</span> List the files here
+<span class="prompt">+    ls</span>  |  Done
+I ran the directory listing using the scripted provider.</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer layout"><a href="/README.md">README</a></footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.env
+.env.*
+.mypi
+.venv/
+build/
+dist/
+__pycache__/
+*.egg-info/

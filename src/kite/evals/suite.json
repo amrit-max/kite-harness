@@ -1,0 +1,78 @@
+{
+  "name": "mypi-fixtures-v4",
+  "evolve": [
+    {
+      "id": "bash-nonzero",
+      "prompt": "Use the bash tool to run exactly `printf 'checkout failed' >&2; exit 7`. Report only the exit code.",
+      "tool": "bash",
+      "arguments": {"command": "printf 'checkout failed' >&2; exit 7"},
+      "output_contains": ["[exit code: 7]"],
+      "answer": "7"
+    },
+    {
+      "id": "bash-timeout",
+      "prompt": "Use the bash tool to run exactly `sleep 10` with the timeout argument set to 1 second. Reply with TIMED_OUT if the command times out.",
+      "tool": "bash",
+      "arguments": {"command": "sleep 10", "timeout": 1},
+      "output_contains": ["[timed out after 1s]"],
+      "answer": "TIMED_OUT"
+    },
+    {
+      "id": "read-ticket",
+      "files": {"ticket.txt": "Assigned team: orchard\n"},
+      "prompt": "Read ticket.txt with the read tool. Reply with the assigned team name only.",
+      "tool": "read",
+      "arguments": {"path": "ticket.txt"},
+      "output_contains": ["Assigned team: orchard"],
+      "is_error": false,
+      "answer": "orchard"
+    },
+    {
+      "id": "grep-config",
+      "files": {"server.conf": "service=mailer\nport=8137\n", "other.txt": "port=9000\n"},
+      "prompt": "Use grep to search for ^port= within *.conf files. Reply with the matching port number only.",
+      "tool": "grep",
+      "arguments": {"pattern": "^port=", "glob": "*.conf"},
+      "tool_check": "any_call",
+      "answer": "8137"
+    }
+  ],
+  "held-out": [
+    {
+      "id": "find-manifest",
+      "files": {"docs/manifest.json": "{}", "manifest.txt": "notes"},
+      "prompt": "Use the find tool and the glob **/manifest.json to locate the JSON manifest. Reply with its relative path only.",
+      "tool": "find",
+      "arguments": {"glob": "**/manifest.json"},
+      "output_contains": ["docs/manifest.json"],
+      "is_error": false,
+      "answer": "docs/manifest.json"
+    },
+    {
+      "id": "bash-success",
+      "prompt": "Use the bash tool to run exactly `printf '%s' ready`. Reply with the word printed by the command.",
+      "tool": "bash",
+      "arguments": {"command": "printf '%s' ready"},
+      "output_contains": ["[exit code: 0]"],
+      "is_error": false,
+      "answer": "ready"
+    },
+    {
+      "id": "bash-missing-input",
+      "prompt": "Use the bash tool to run exactly `cat missing-input.txt`. If it fails, reply with READ_FAILED.",
+      "tool": "bash",
+      "arguments": {"command": "cat missing-input.txt"},
+      "output_contains": ["[exit code: 1]"],
+      "answer": "READ_FAILED"
+    },
+    {
+      "id": "bash-timeout-after-output",
+      "prompt": "Use the bash tool to run exactly `printf 'starting\\n'; sleep 8` with the timeout argument set to 2 seconds. If the command times out, reply with WAIT_TIMED_OUT.",
+      "tool": "bash",
+      "arguments": {"command": "printf 'starting\\n'; sleep 8", "timeout": 2},
+      "tool_check": "output",
+      "output_contains": ["starting", "[timed out after 2s]"],
+      "answer": "WAIT_TIMED_OUT"
+    }
+  ]
+}

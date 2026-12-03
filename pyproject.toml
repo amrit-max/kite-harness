@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kite"
+version = "1.0.0"
+description = "A terminal assistant with streaming model and tool calls"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=1.5,<2",
+    "openai>=1.66,<3",
+    "python-dotenv>=1,<2",
+    "rich>=13,<16",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+]
+
+[project.scripts]
+kite = "kite.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"kite.evals" = ["suite.json"]
+"kite.web" = ["static/*.html", "static/*.js", "static/*.css"]
